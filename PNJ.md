@@ -1,6 +1,6 @@
 Si vous utilisez l'éditeur de scripts, vous voudrez certainement créer votre propre PNJ en Python, vous avez donc besoin de quelques informations pour ce faire.
 
-Sore de PNJ
+Sorte de PNJ
 ========
 `0` est un `PNJkind::normal` (Tous contenus dans le dossier 'pnj')
 

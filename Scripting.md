@@ -51,11 +51,11 @@ puis :arrow_right:
 
 * `runOnceWhenClosing`, seulement une fois
 
-Notez que les scripts de type `runOnceWhenStarting` ne peuvent être lancés que lorsque tous les autres composants du jeu(comme le joueur, son sac, son équipe et tout ce dont il a besoin  ; ainsi que les maps, et les vues ... etc) sont chargés, donc il est possible d'appliquer directement des modifications à l'équipe ou or the player before the game really starts.
+Notez que les scripts de type `runOnceWhenStarting` ne peuvent être lancés que lorsque tous les autres composants du jeu(comme le joueur, son sac, son équipe et tout ce dont il a besoin  ; ainsi que les maps, et les vues ... etc) sont chargés, donc il est possible d'appliquer directement des modifications à l'équipe ou au joueur avant que le jeu ne commence vraiment.
 
-What we can do and what we can not
+Que pouvons-nous faire, et que ne pouvons-nous pas faire?
 ==================================
-The scripts of these kinds : 
+Les scripts ont ces formes : 
 
 * `runOnceWhenStarting`
 

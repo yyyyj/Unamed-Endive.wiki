@@ -1,31 +1,30 @@
-Here you can find some useful pieces of information about the different views we are using in the game.
+﻿Ici, vous trouverez des informations utiles à propos des différentes "vues" possibles quand nous serons en jeu.
 
-Default view
+La vue par défaut
 ============
-* description : display the in game hud, allow the player to display the menu, to move the character on the map ... it's the game !
+* description : affiche le personnage dans la fenêtre de jeu, permet au joueur d'afficher le menu, de déplacer le personnage sur la map ... c'est le jeu !
 * id : 1
 
-Inventory view
+La vue du sac (inventaire)
 ==============
-* description : show all the pockets, and their content (all the objects), allowing the player to drop objects, use some ...
+* description : affiche toutes les poches du sac, et leur contenu (tous les objets), autorise le joueur à jeter des objets, à en utiliser quelques-uns ...
 * id : 2
 
-Map view
+La vue de la map
 ========
-* description : all about the map, with the different towns, and paths between them
+* description : Tout à propos de la map, avec les différentes villes et les chemins entre eux.
 * id : 3
-
-Creatures pocket view
+Vue des créatures pokémonesques
 =====================
-* description : showing all the creatures the player have, also allowing the player to get information about a creature
+* description : affiche toutes les créatures que le joueur possède, permet également au joueur d'avoir des informations sur ses créatures.
 * id : 4
 
-Dex view
+Vue du Dex
 ========
-* description : it is the equivalent of the Pokédex in a classical Pokémon game
+* description : C'est l'équivalent du Pokédex dans un  jeu Pokémon classique
 * id : 5
 
-Saving view
+Vue de la sauvegarde
 ===========
-* description : just the tiny thing which is displayed on the screen when you are saving your adventure
+* description : juste la petite chose qui est affichée lors de la sauvegarde
 * id : 6

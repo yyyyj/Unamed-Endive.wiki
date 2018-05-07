@@ -1,4 +1,4 @@
 Unamed Rebirth
 version Endive
 
-DeveloppÃ© par Folaefolc
+Developpé par Folaefolc

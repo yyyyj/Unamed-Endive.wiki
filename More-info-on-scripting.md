@@ -1,2 +1,2 @@
-Si vous avez besoin d'informations supplÃ©mentaires sur la construction du module `Unamed`, merci d'aller voir les notes dans le fichier `scripting_doc.txt` 
-qui est crÃ©Ã© Ã  chaque ouverture du jeu, dans le dossier `assets/scripts`, avec toute la documentation des mÃ©thodes comprises dans le module.
+Si vous avez besoin d'informations supplémentaires sur la construction du module `Unamed`, merci d'aller voir les notes dans le fichier `scripting_doc.txt` 
+qui est créé à chaque ouverture du jeu, dans le dossier `assets/scripts`, avec toute la documentation des méthodes comprises dans le module.

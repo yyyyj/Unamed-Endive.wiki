@@ -1,6 +1,6 @@
-Si vous utilisez l'Ã©diteur de scripts, vous voudrez certainement crÃ©er votre propre PNJ en Python, vous avez donc besoin de quelques informations pour ce faire.
+Si vous utilisez l'éditeur de scripts, vous voudrez certainement créer votre propre PNJ en Python, vous avez donc besoin de quelques informations pour ce faire.
 
-Sorte de PNJ
+Sore de PNJ
 ========
 `0` est un `PNJkind::normal` (Tous contenus dans le dossier 'pnj')
 
@@ -10,6 +10,6 @@ Sorte de PNJ
 
 Le nom et son affichage
 =====================
-Le nom du PNJ est utilisÃ© pour trouver le sous-dossier (soit dans `pnj` soit dans `pnj/.specials`) qui contient toutes les images du PNJ.
+Le nom du PNJ est utilisé pour trouver le sous-dossier (soit dans `pnj` soit dans `pnj/.specials`) qui contient toutes les images du PNJ.
 
-L'affichage du nom du PNJ est l'affichage utilisÃ© quand vous parlez au PNJ.
+L'affichage du nom du PNJ est l'affichage utilisé quand vous parlez au PNJ.

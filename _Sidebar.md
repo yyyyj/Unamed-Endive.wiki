@@ -1,4 +1,4 @@
-**[ContrÃ´les](Controls)**  
+**[Contrôles](Controls)**  
 
 **[Scripting](Scripting)**  
 

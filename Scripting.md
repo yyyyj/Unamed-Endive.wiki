@@ -1,30 +1,30 @@
 Comment commencer
 ============
-PremiÃ¨rement, crÃ©ez un fichier `.py` dans le dossier `assets/scripts`, que vous nommez selon vos envies.
+Premièrement, créez un fichier `.py` dans le dossier `assets/scripts`, que vous nommez selon vos envies.
 
-Puis ouvrez-le dans un Ã©diteur de scripts (comme [Notepad++](https://notepad-plus-plus.org/)), nous allons Ã©crire notre premier code pour le jeu :3 !
+Puis ouvrez-le dans un éditeur de scripts (comme [Notepad++](https://notepad-plus-plus.org/)), nous allons écrire notre premier code pour le jeu :3 !
 
-Pour inclure quelques mÃ©thodes "built in" pour modifier le jeu, nous allons inclure le module `Unamed` comme ceci :
+Pour inclure quelques méthodes "built in" pour modifier le jeu, nous allons inclure le module `Unamed` comme ceci :
 
 ```py
 import Unamed
 ```
 
-Puis nous allons dÃ©clarer le type de fichier (Ã  quoi servira-t-il) dans le fichier `register.py` : 
+Puis nous allons déclarer le type de fichier (à quoi servira-t-il) dans le fichier `register.py` : 
 
 ```py
 Unamed.registerScript(type, nom)
 ```
 
-`type` et `nom` devraient Ãªtre des chaÃ®nes de caractÃ¨res.  Pour le nom, il **doit** Ãªtre le nom complet de votre script (par exemple `"myscript.py"`). Pour le type de script, cela va dÃ©pendre de comment celui-ci va fonctionner:
+`type` et `nom` devraient être des chaînes de caractères.  Pour le nom, il **doit** être le nom complet de votre script (par exemple `"myscript.py"`). Pour le type de script, cela va dépendre de comment celui-ci va fonctionner:
 
-* juste une fois, Ã  l'ouverture du jeu ? utilisez `runOnceWhenStarting`
+* juste une fois, à l'ouverture du jeu ? utilisez `runOnceWhenStarting`
 
-* juste une fois, Ã  la fermeture du jeu ? utilisez `runOnceWhenClosing`
+* juste une fois, à la fermeture du jeu ? utilisez `runOnceWhenClosing`
 
-* chaque fois que le jeu est mis Ã  jour ? utilisez `runWhenUpdatingGame`
+* chaque fois que le jeu est mis à jour ? utilisez `runWhenUpdatingGame`
 
-* chaque fois que le jeu lance les Ã©vÃ¨nements, vous avez besoin d'aller chercher ces Ã©vÃ¨nements ? utilisez `runWhenProcessingEvents`
+* chaque fois que le jeu lance les évènements, vous avez besoin d'aller chercher ces évènements ? utilisez `runWhenProcessingEvents`
 
 * chaque fois que le jeu affiche quelque chose ? utilisez `runWhenRenderingView`
 
@@ -37,25 +37,25 @@ puis :arrow_right:
 
 Pendant que le jeu tourne :
 
-* `runWhenUpdatingGame`, chaque fois que le jeu est mis Ã  jour
+* `runWhenUpdatingGame`, chaque fois que le jeu est mis à jour
 
 puis :arrow_right: 
 
-* `runWhenProcessingEvents`, chaque fois que le jeu reÃ§oit un Ã©vÃ¨nement
+* `runWhenProcessingEvents`, chaque fois que le jeu reçoit un évènement
 
 puis :arrow_right: 
 
-* `runWhenRenderingView`, chaque fois qu'une vue est affichÃ©e
+* `runWhenRenderingView`, chaque fois qu'une vue est affichée
 
 puis :arrow_right: 
 
 * `runOnceWhenClosing`, seulement une fois
 
-Notez que les scripts de type `runOnceWhenStarting` ne peuvent Ãªtre lancÃ©s que lorsque tous les autres composants du jeu(comme le joueur, son sac, son Ã©quipe et tout ce dont il a besoin  ; ainsi que les maps, et les vues ... etc) sont chargÃ©s, donc il est possible d'appliquer directement des modifications Ã  l'Ã©quipe ou au joueur avant que le jeu ne commence vraiment.
+Notez que les scripts de type `runOnceWhenStarting` ne peuvent être lancés que lorsque tous les autres composants du jeu(comme le joueur, son sac, son équipe et tout ce dont il a besoin  ; ainsi que les maps, et les vues ... etc) sont chargés, donc il est possible d'appliquer directement des modifications à l'équipe ou au joueur avant que le jeu ne commence vraiment.
 
-Que pouvons-nous faire, et que ne pouvons-nous pas faire?
+Ce que nous pouvons faire et ce que nous ne pouvons pas faire
 ==================================
-Les scripts ont ces formes : 
+Les scripts ayant cette forme : 
 
 * `runOnceWhenStarting`
 
@@ -67,7 +67,7 @@ Les scripts ont ces formes :
 
 * `runWhenRenderingView`
 
-should not use loops, or as few as possible, and run for a very few amount of time, because they won't be putted in a separated thread.
+ne devraien pas, or as few as possible, and run for a very few amount of time, because they won't be putted in a separated thread.
 
 Script of kind runWhen... but need globals values
 =================================================

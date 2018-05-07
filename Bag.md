@@ -1,6 +1,6 @@
-If you need to use the bag through the scripting, this could be what you are looking for :
+Si vous avez besoin d'utiliser le sac grâce au scripting, cela peut être ce que vous cherchez :
 
-In `register.py` L47-53, a dict is defined to select easily a pocket, without knowing by heart all the ids :
+Dans `register.py` L47-53, un dictionnaire est défini pour sélectionner facilement une poche, sans connaître par coeur tous les ids :
 
 ```py
 POCKETS = {
@@ -12,7 +12,7 @@ POCKETS = {
 }
 ```
 
-The bag is composed of 5 different pockets, each can hold as many objects as you want, but beware, when adding an object to a pocket, they are not stacked !  
-They are grouped by id, and when an object is put in a pocket, it can only be used or thrown (just one or all), you can not move them around !
+Le sac est composé de 5 poches différentes, chacune peut contenir beaucoup d'objets, mais prenez garde, quand vous ajoutez un objet, qu'elles ne soient pas remplies !  
+Les objets sont regroupés par id, et quand un objet est déposer dans une poche, il peut uniquement être utilisé ou jeté (juste un ou tout), vous ne pouvez pas les déplacer !
 
-Through the scripting engine, it is possible to get an object from the bag and remove it (or add a new one) just by knowing its id. No need to know where it is located.
+Grâce au moteur de script, il est possible de prendre un objet du sac et de le jeter (ou d'en ajouter un nouveau ) juste en connaissant son ID. Pas besoin de savoir où il est.

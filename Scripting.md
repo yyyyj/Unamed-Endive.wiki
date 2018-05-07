@@ -67,11 +67,11 @@ Les scripts ayant cette forme :
 
 * `runWhenRenderingView`
 
-ne devraien pas, or as few as possible, and run for a very few amount of time, because they won't be putted in a separated thread.
+ne devraient pas, ou le moins possible , et doivent tourner en vraiment peu de temps, parce qu'ils ne peuvent pas être mis sur un "fil" séparé.
 
-Script of kind runWhen... but need globals values
+Script commençant par runWhen... mais qui a besoin de valeurs globales
 =================================================
-If your script should be run every time the game is updating, but you need a global value, you could think that your script won't keep it between each frame. So you can use this method to create a global value : 
+Si votre script devrait tourner lorsque le jeu se met à jour, mais qu'il a besoin d'une valeur globale, vous pouvez penser que votre script ne gardera pas la valeur entre chaque frame. Donc vous pouvez utiliser cette méthode pour créer une valeur globale: 
 
 ```py
 import Unamed
@@ -79,9 +79,9 @@ import Unamed
 Unamed.createGlobal(name, value)
 ```
 
-The C++ code behind it will try to deduce by itself the type of your variable ;) It returns 1 if it succeed, otherwise 0 (for example if the name is already existing in the global vars table). `name` should be a string.
+Le code C++ qui s'en occupe essaiera de déduire le type lui-même ;) il retournera 1 si c'est un succès, sinon 0 (par exemple si 'name' existe déjà dans le tableau des variables globales). `name` devrait être un 'string'.
 
-And when you want to retrieve a global value, you just have to use this : 
+Et quand vous voulez obtenir une valeur globale, vous avez juste à faire ceci : 
 
 ```py
 import Unamed
@@ -89,11 +89,11 @@ import Unamed
 Unamed.getGlobal(name)
 ```
 
-with `name` the identifier of your global var (it is also a string)
+avec `name` l'identifiant de votre variable globale (c'est aussi un 'string')
 
-But there is an other trick which is that the scripting engine is loading the files as plain text, and then sending this "text" to Python. So, what it means is that you can totally do this, without any problem : 
+Mais il y a une autre astuce qui est que le moteur de script charge les fichiers en texte brut, et puis envoie ce "texte" à Python. So, what it means is that you can totally do this, sans aucun souci : 
 
-file 1:
+fichier 1:
 ```py
 import Unamed
 
@@ -102,7 +102,7 @@ import Unamed
 global_var = 1
 ```
 
-file 2:
+fichier 2:
 ```py
 import Unamed
 
@@ -111,7 +111,7 @@ import Unamed
 print(global_var)
 ```
 
-Because it is the same as this :+1: 
+Parce que c'est pareil que :+1: 
 ```py
 import Unamed
 
@@ -126,93 +126,92 @@ import Unamed
 print(global_var)
 ```
 
-Because all the scripts are ran in the same interpreter one after another, and not threaded (so, umm, you can just import the Unamed module in register.py and then use it without importing it)
+Parce que les fichiers sont lus par le même interpréteur, les uns après les autres, et qu'ils ne sont pas enchaînés (Donc, vous avez juste à appeler le module Unamed dans register.py et vous pouvez l'utiliser sans l'importer)
 
-But be sure that the file 1 will be called before file 2, by checking the calling order of the kind of scripts
+mais soyez sûr que le fichier 1 sera appelé avant le fichier 2, en vérifiant l'ordre d'appel de ces scripts.
 
-Loading and displaying images
+Chargement et affichage d'images
 =============================
-Nothing more simple : 
+Rien de plus simple : 
 
-loader.py (defined as `runOnceWhenStarting` in register.py)
+loader.py (défini comme `runOnceWhenStarting` dans register.py)
 ```py
 import Unamed
 
 Unamed.loadImage("path/to/image.png", "id")
 ```
 
-display.py (defined as `runWhenRenderingView` in register.py)
+display.py (défini comme `runWhenRenderingView` dans register.py)
 ```py
 import Unamed
 
 Unamed.displayImage("id", 150, 140)
 ```
 
-Playing with the musics
+Jouer avec les musiques
 =======================
-All the system behind has been simplified, so you have a very small interface as described below : 
+Tout le système a été simplifié, donc vous avez une très petite interface comme décrit ci-dessous : 
 
-* `Unamed.playMusic(name)` with `name` the name of a song, as "01.ogg" for example
+* `Unamed.playMusic(name)` avec `name` le nom de la chanson, comme "01.ogg" par exemple
+* `Unamed.stopMusic()` qui stoppe la musique, si une musique est jouée
 
-* `Unamed.stopMusic()` which stop the current playing music, if one is playing
+* `Unamed.getCurrentMusicName()` qui retourne le nom de la musique actuellement jouée
 
-* `Unamed.getCurrentMusicName()` which returns the name of the current playing music
-
-Playing with the map
+Jouer avec la map
 ====================
-Currently, you can get the width and the height of the map like this :
+Maintenant, vous pouvez obtenir la largeur et la hauteur de la map comme ceci :
 
 * `Unamed.getMapWidth()`
 
 * `Unamed.getMapHeight()`
 
-You can also check if a block is either a spawn from another map, or a tp to go on another map :
+Vous pouvez aussi vérifier si un block est soit une arrivée (un spawn) d'une autre map, soit une téléportation pour aller sur une autre map :
 
-* `Unamed.isSpawn(x, y)` with `x` and `y` representing the position of the block, in blocks (not pixels !). It will return `1` if the block is a spawn, otherwise `0`
+* `Unamed.isSpawn(x, y)` avec `x` and `y` représente la position du block, en blocks (pas en pixels !). il retournera `1` si le block est un spawn, sinon `0`
 
-* `Unamed.isTp(x, y)` with `x` and `y` representing the position of the block, in blocks (not pixels !). It will return `1` if the block is a teleporter, otherwise 0
+* `Unamed.isTp(x, y)` avec `x` and `y` représente la position du block, en blocks (pas en pixels !). il retournera `1` si le block est une téléportation, sinon 0
 
-Then you can also get the position of a spawn where you land from a map with the id X like this : `Unamed.getSpawnPosFromMapId(X)`. It will return a tuple of two integers if a spawn with the map id X was found, otherwise `-1`.
+Puis vous pouvez également obtenir la position du spawn où vous arrivez sur une map d'ID X comme ceci : `Unamed.getSpawnPosFromMapId(X)`. il retourne un tuple of two integers si un spawn avec la map id X est trouvé, sinon `-1`.
 
-Finally you can get the id of the map where you land from a teleporter, at a given position : `Unamed.getMapIdFromTpPos(x, y)` with `x` and `y` two integers. If the teleporter at `x, y` can not be found, it will return `-1`.
+Finalement vous pouvez obtenir le lieu où vous arrivez avec une TP, à une position donnée : `Unamed.getMapIdFromTpPos(x, y)` avec `x` and `y` 2 entiers. Si une TP `x, y` n'est pas trouvé, il retournera `-1`.
 
-Global values related to the game
-=================================
-If you need to know what is the current view id, for example to estimate if you should display an image, you can use this method : `Unamed.getCurrentViewId()` which returns an integer representing the view id (refer to the page `View` on this wiki to learn more about them)
+Valeurs globales liées au jeu
+===========================
+Si vous avez besoin de savoir quel est l'ID de vue actuel, par exemple pour estimer si vous devez afficher une image, vous pouvez utiliser cette méthode: `Unamed.getCurrentViewId ()` qui renvoie un entier représentant l'ID de vue (reportez-vous à la page `View` sur ce wiki pour en savoir plus sur eux
 
-Also if you want to check if the current view has an active HUD processing events / displaying, just use `Unamed.hasActiveHud(vid)` with `vid` a view_id (to know if the current view has an active HUD, you can use `Unamed.hasActiveHud(Unamed.getCurrentView())`)
+Aussi, si vous voulez vérifier si la vue actuelle a un HUD actif traitant des événements / affichage, utilisez `Unamed.hasActiveHud (vid)` avec `vid` un view_id (pour savoir si la vue actuelle a un HUD actif, vous pouvez utiliser `Unamed.hasActiveHud (Unamed.getCurrentView ())`)
 
-Creating a PNJ
+Créer un PNJ
 ==============
-Nothing more easy than doing this : 
+Rien n'est plus facile que de créer un PNJ : 
 
 ```py
 import Unamed
 
-Unamed.createPNJ(0, "test", "I am a test pnj", 0, "Test PNJ", 32, 32)
+Unamed.createPNJ(0, "test", "je suis un test pnj", 0, "Test PNJ", 32, 32)
 ```
 
-Arguments order : 
+Liste des arguments : 
 
 * `map id` : integer
 
-* `folder` : string (they all are in `assets/pnj`)
+* `folder` : string (ils sont tous dans `assets/pnj`)
 
-* `text` : string (what the PNJ will say)
+* `text` : string (ce que le PNJ dira)
 
-* `kind` : integer (refer to the PNJ page on this wiki to learn more)
+* `kind` : integer (allez sur la page PNJ du wiki pour en savoir plus)
 
-* `display name` : string (name that will be displayed)
+* `display name` : string (Nom qui sera affiché)
 
-* `x` : integer (pixels, position relative to the upper left corner of the map)
+* `x` : integer (pixels, position relative du coin supérieur gauche de la map)
 
-* `y` : integer (pixels, position relative to the upper left corner of the map)
+* `y` : integer (pixels, position relative du coin supérieur gauche de la map)
 
-Getting `sf::Event`s
+Obtenir `sf::Event`s
 ====================
-It wouldn't be interesting if we couldn't play with the events the game is processing, right ?
+Ca ne peut pas être intéressant si nous ne pouvons pas jouer avec les évents que le jeu exécute, non?
 
-To retrieve the latest event the game processed, mark you script as `runWhenProcessingEvents`, and then this could should do it : 
+Pour récupérer le dernier Event que le jeu a exécuté, marquez votre script comme `runWhenProcessingEvents`, et puis vous devriez faire ça : 
 
 ```py
 import Unamed
@@ -220,17 +219,16 @@ import Unamed
 ev = Unamed.getEvent()
 ```
 
-`Unamed.getEvent()` is returning a `dict`. In order to check if it has a specific key and to retrieve the associated value, use the method `.get(key, [default value])`.
-
-To get the type of an event, you can do : 
+`Unamed.getEvent()` retourne un `dict`. Enfin, pour vérifier si il a une clé spécifique et retrouver sa valeur associée, utilisez la méthode `.get(key, [default value])`.
+Pour obtenir le type d'un évent, vous pouvez écrire: 
 
 ```
 type_ev = ev.get('type')
 if type_ev:
-    # we can process the event, it has a type
+    # nous pouvons l'exécuter, il a un type
 ```
 
-The types of event supported are here (please note that they are written in lowercase) : 
+Les types d'évents supportés sont ici (notez qu'ils sont écrits en caractères minuscules) : 
 
 * closed
 * resized
@@ -238,13 +236,13 @@ The types of event supported are here (please note that they are written in lowe
 * gainedfocus
 * textentered => `{'unicode': character}`
 * keypressed => `{'key': keycode, 'alt': bool, 'control': bool, 'shift': bool, 'system': bool}`
-* keyreleased => same as keypressed
+* keyreleased => pareil que keypressed
 * mousewheelscrolled => `{'vertical': bool, 'delta': int, 'x': int, 'y': int}`
 * mousebuttonpressed => `{'button': int, 'x': int, 'y': int}`
-* mousebuttonreleased => same as mousebuttonpressed
+* mousebuttonreleased => pareil que mousebuttonpressed
 * mousemoved => `{'x': int, 'y': int}`
 * mouseentered
 * mouseleft
-* unrecognized => for all the others events not handled by the game (mainly related with the joystick)
+* unrecognized => pour tous les autres évents non-supportés par le jeu (principalement liés au joystick)
 
-If you are not familiar with the SFML, this will help you to understand more about the events [SFML doc on sf::Event](https://www.sfml-dev.org/tutorials/2.4/window-events.php)
+Si vous n'êtes pas familier avec la SFML, cela peut vous aider à mieux comprendre comment fonctionnent les évents : [SFML doc on sf::Event](https://www.sfml-dev.org/tutorials/2.4/window-events.php)

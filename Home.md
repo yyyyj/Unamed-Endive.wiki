@@ -1,16 +1,15 @@
-Welcome to the Unamed Rebirth (Endive version) wiki!
+Bienvenue sur le wiki d'Unamed Rebirth (Endive version) 
 
-This is the first page of this wiki, where we will explain you the basis of the game.
+Ceci est la première page du wiki, vous allez apprendre les bases du jeu.
 
-Your adventure will start soon, have a nice journey !
+Votre aventure va bientôt commencer, bonne journée !
 
 ## Concept
 
-You are a scientist and you arrive on Unamed, an island where a few people live. 
-The only liveable places are situated near the ocean, or are really well protected, 
-because the inhabitants don't have any creatures to defend themselves against the ones 
-living in the centre of the island. You are going to settle down here after having seen 
-one of your friend, a researcher, dying from an attack of creatures, and look for 
-all these creatures to understand what was going on !
+Vous être un scientifique et vous arrivez sur Unamed, une île ou peu de gens vivent. 
+Les seuls lieux habitables sont près des côtes ou vraiment bien protégés, 
+car les habitants n'ont aucune créature pour se défendre contre celles qui vivent au centre de l'île. Vous allez vous installer après avoir vu 
+un de vos amis, un chercheur, mourir à cause de l'attaque de ces créatures, et chercher 
+toutes les créature pour comprendre ce qui se passe !
 
-You will need to be patient to get out of the dungeons, and the best creatures possible !
+Vous aurez besoin d'être patient pour sortir des donjons, et capturer les meilleures créatures possibles !

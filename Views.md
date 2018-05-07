@@ -14,14 +14,14 @@ La vue de la map
 ========
 * description : Tout à propos de la map, avec les différentes villes et les chemins entre eux.
 * id : 3
-Vue des créatures pokémonesques
+Vue de l'équipe et du PC
 =====================
 * description : affiche toutes les créatures que le joueur possède, permet également au joueur d'avoir des informations sur ses créatures.
 * id : 4
 
 Vue du Dex
 ========
-* description : C'est l'équivalent du Pokédex dans un  jeu Pokémon classique
+* description : C'est l'équivalent du Pokédex dans un jeu Pokémon classique
 * id : 5
 
 Vue de la sauvegarde

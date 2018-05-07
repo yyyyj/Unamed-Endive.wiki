@@ -1,6 +1,6 @@
 Comment commencer
 ============
-Premièrement, créez un fichier `.py` dans le dossier `assets/scripts`, que vous nommez selon vos envies.
+Premièrement, créez un fichier `.py` dans le dossier `assets/scripts`, que vous nommerez selon vos envies.
 
 Puis ouvrez-le dans un éditeur de scripts (comme [Notepad++](https://notepad-plus-plus.org/)), nous allons écrire notre premier code pour le jeu :3 !
 
@@ -31,7 +31,7 @@ Unamed.registerScript(type, nom)
 Appeler l'ordre qui concerne le type de script
 =============================================
 
-* `runOnceWhenStarting`, seulement une fois
+* `runOnceWhenStarting`, seulement une fois, au lancement du jeu
 
 puis :arrow_right: 
 
@@ -49,9 +49,9 @@ puis :arrow_right:
 
 puis :arrow_right: 
 
-* `runOnceWhenClosing`, seulement une fois
+* `runOnceWhenClosing`, seulement une fois, à la fermeture du jeu
 
-Notez que les scripts de type `runOnceWhenStarting` ne peuvent être lancés que lorsque tous les autres composants du jeu(comme le joueur, son sac, son équipe et tout ce dont il a besoin  ; ainsi que les maps, et les vues ... etc) sont chargés, donc il est possible d'appliquer directement des modifications à l'équipe ou au joueur avant que le jeu ne commence vraiment.
+Notez que les scripts de type `runOnceWhenStarting` ne peuvent être lancés que lorsque tous les autres composants du jeu (comme le joueur, son sac, son équipe et tout ce dont il a besoin  ; ainsi que les maps, et les vues ... etc) sont chargés, donc il est possible d'appliquer directement des modifications à l'équipe ou au joueur avant que le jeu ne commence vraiment.
 
 Ce que nous pouvons faire et ce que nous ne pouvons pas faire
 ==================================
